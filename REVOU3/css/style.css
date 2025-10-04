@@ -1,0 +1,345 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+body {
+    background: url(/foto/1130469.png);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    font-family: 'Press Start 2P', cursive;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.app-window {
+    background: #f7e26b;
+    border: 9px solid #f8ecb9;
+    border-radius: 8px;
+    width: 520px;
+    height: auto;
+    box-shadow: 8px 8px 0px #2f1c1c;
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    cursor: grab;
+
+}
+
+.app-header {
+  cursor: move; /* area header jadi area drag */
+}
+
+
+.app-header {
+    background: #d95763;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.6;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(270deg, #ff6b6b, #ffe27a, #6eb5ff, #a2f78d);
+    background-size: 600% 600%;
+    color: #582c2c;
+    padding: 20px;
+    border-bottom: 4px solid #582c2c;
+    animation: headerMove 10s ease infinite;
+    /* animasi jalan terus */
+}
+
+/* keyframes animasi */
+@keyframes headerMove {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.app-header .title {
+    display: inline-block;
+    animation: textShake 3s ease-in-out infinite;
+}
+
+@keyframes textShake {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-3px);
+    }
+}
+
+
+.app-body {
+    padding: 15px;
+    text-align: center;
+    line-height: 3.0;
+}
+
+.app-body input {
+    background-color: rgb(199, 164, 112);
+    color: rgb(247, 243, 193);
+
+}
+
+.app-body button:hover {
+    transform: translateY(-2px);
+    box-shadow: 4px 4px 0px #2f1c1c;
+}
+
+#todo-input {
+    width: 30%;
+    padding: 6px;
+    background-color: rgb(248, 174, 77);
+    color: rgb(247, 243, 193);
+    border: 2px solid #2f1c1c;
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+input::placeholder {
+  color: rgb(247, 243, 193);
+  opacity: 1;
+}
+
+#todo-input:hover {
+    box-shadow: 0 0 8px #6eb5ff, 0 0 15px #6eb5ff, 0 0 20px #6eb5ff;
+    /* efek pixel glow untuk search input */
+    transform: scale(1.05);
+    /* sedikit membesar */
+    box-shadow: 0 0 8px #ff6b6b, 0 0 15px #ff6b6b, 0 0 20px #ff6b6b;
+    /* cahaya neon pixel */
+    transition: all 0.2s ease-in-out;
+}
+
+#date-input {
+     width: 30%;
+    margin-top: 10px;
+    padding: 6px;
+    font-size: 16px;
+    background-color: #5a4242;
+    border: 2px solid #2f1c1c;   /* tambahkan border sama seperti #todo-input */
+    color: rgb(247, 243, 193);
+    border-radius: 0;             /* opsional: biar kotak pixel */
+    box-sizing: border-box;
+}
+
+.app-body button {
+    font-family: inherit;
+    font-size: 10px;
+    padding: 6px;
+    margin: 4px;
+    border: 2px solid #630909;
+    cursor: pointer;
+}
+
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+}
+
+#music-btn {
+    background:#b34242;
+    /* hijau pixel */
+    border: 3px solid #2f1c1c;
+    /* outline tegas */
+    padding: 8px 12px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 4px 4px 0px #2f1c1c;
+    border-radius: 6px;
+    transition: background 0.2s;
+}
+
+#music-btn.playing {
+    background: #63c74d;
+    color: #2f1c1c;
+    /* warna beda kalau lagi playing */
+}
+
+#add-btn {
+    background: #6eb5ff;
+}
+
+#delete-btn {
+    background: #ff6b6b;
+}
+
+#sort-newest {
+    background: #a2f78d;
+}
+
+#sort-oldest {
+    background-color: #dfb9b9;
+}
+
+#search-input {
+    width: 90%;
+    margin-top: 10px;
+    padding: 6px;
+    font-size: 16px;
+    overflow: hidden;
+    border-right: 4px solid #582c2c;
+    white-space: nowrap;
+    animation: typing 3s steps(5, end) infinite alternate;
+}
+
+@keyframes typing {
+    from {
+        width: 0
+    }
+
+    to {
+        width: 100%
+    }
+}
+
+#search-input:hover {
+    box-shadow: 0 0 8px #6eb5ff, 0 0 15px #6eb5ff, 0 0 20px #6eb5ff;
+    /* efek pixel glow untuk search input */
+    transform: scale(1.05);
+    /* sedikit membesar */
+    box-shadow: 0 0 8px #ff6b6b, 0 0 15px #ff6b6b, 0 0 20px #ff6b6b;
+    /* cahaya neon pixel */
+    transition: all 0.2s ease-in-out;
+}
+
+
+#warning {
+    color: red;
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+.counter {
+    font-size: 10px;
+    margin-top: 10px;
+    color: #771111;
+}
+
+
+#progress-container {
+    width: 90%;
+    background: #ffe27a;
+    border: 2px solid #2f1c1c;
+    border-radius: 6px;
+    height: 18px;
+    margin: 12px auto 12px auto;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+#progress-bar {
+    background: #63c74d;
+    height: 100%;
+    width: 0%;
+    transition: width 0.3s;
+}
+
+#progress-text {
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    font-size: 10px;
+    color: #2f1c1c;
+    left: 0;
+    top: 0;
+    line-height: 18px;
+    pointer-events: none;
+}
+
+#todo-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 15px;
+    text-align: left;
+    max-height: 220px;
+    /* Biar tidak keluar dari box */
+    overflow-y: auto;
+    /* Scroll kalau penuh */
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+
+.todo-item {
+    background: #fff1b8;
+    border: 2px solid #2f1c1c;
+    word-break: break-word;
+    /* Biar teks panjang turun ke bawah */
+    white-space: normal;
+    margin: 8px 0;
+    padding: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+}
+
+.todo-item.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.todo-text.done {
+    text-decoration: line-through;
+    color: #2f1c1c
+}
+
+.action-btn {
+    margin-left: 4px;
+    font-size: 8px;
+    padding: 3px 5px;
+    border: 2px solid #2f1c1c;
+    background: #fff;
+    cursor: pointer;
+
+}
+
+.edit-btn {
+    background: #ffe27a;
+}
+
+.done-btn {
+    background: #5b6ee1;
+}
+
+.delete-btn {
+    background: #b12b2b;
+}
+
+#empty-message {
+    color: #bb3737;
+    margin-top: 16px;
+}
+
+.app-footer {
+  padding: 8px;
+  text-align: center;
+  font-size: 10px;
+  color: #8a166d;
+  margin-top: 8px;
+}

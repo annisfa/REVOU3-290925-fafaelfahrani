@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pixel Todo App</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-window">
+    <div class="app-header"> 
+      <span class="title">Pixel To Do List</span>
+       <button id="music-btn">🎵</button>
+    
+    </div>
+    <div class="app-body">
+      <input type="text" id="todo-input" placeholder="Enter your to do...">
+      <input type="date" id="date-input">
+      <button id="add-btn">Add Todo</button>
+      <button id="delete-btn">Delete All</button>
+      <p id="warning"></p>
+
+      <div class="sort-buttons">
+        <button id="sort-newest">Sort Newest</button>
+        <button id="sort-oldest">Sort Oldest</button>
+      </div>
+
+      <input type="text" id="search-input" placeholder="🔍 Search todo...">
+
+      <div class="counter">
+        <span id="count-active">Active: 0</span> | 
+        <span id="count-done">Done: 0</span>
+      </div>
+
+      <div id="progress-container">
+  <div id="progress-bar"></div>
+  <span id="progress-text">0%</span>
+</div>
+
+      <ul id="todo-list"></ul>
+<div id="empty-message">No tasks yet!</div>
+   <div class="app-footer">
+  &copy; 2025 pixel todolist &mdash; made by annisfa
+</div>
+    </div>
+    </div>
+     <audio id="bg-music" loop>
+       <source src="/foto/popcorn-and-videogames-233568.mp3" type="audio/mpeg">
+       </audio>
+
+</body>
+</html>
+<script src="js/script.js"></script>
+
+</body>
+</html>
